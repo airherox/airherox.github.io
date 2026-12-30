@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0c10">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="AIRHEROX Studio의 게임과 앱을 만나 보세요.">
+  <title>AIRHEROX Studio — Games &amp; Apps</title>
+  <link rel="icon" href="art/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="studio.js" defer></script>
+</head>
+<body id="home">
+<a class="skip" href="#projects" data-i="skip">프로젝트로 건너뛰기</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4" ry="9.3"/><path d="M3 12h18"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="tiles" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="3" y="3" width="7.6" height="7.6" rx="1.4"/><rect x="13.4" y="3" width="7.6" height="7.6" rx="1.4"/><rect x="3" y="13.4" width="7.6" height="7.6" rx="1.4"/><rect x="13.4" y="13.4" width="7.6" height="7.6" rx="1.4"/></g></symbol>
+  <symbol id="rows" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.6M3 12h.6M3 19h.6" stroke-width="2.3"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m5 11 7-7 7 7M12 5v15"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="AIRHEROX Studio">
+      <img src="art/mark.svg" width="46" height="39" alt="">
+      <span><svg viewBox="0 0 596 76" aria-hidden="true" fill="currentColor"><g transform="translate(14 2) skewX(-10)" fill-rule="evenodd">
+            <path d="M0 72 29 0h26l29 72H62l-5-14H27l-5 14zm33-30h18L42 17zM89 0h21v72H89z"/>
+            <path id="letter-r" d="M120 0h46q24 0 24 23v3q0 16-14 21l18 25h-25l-15-22h-13v22h-21zm21 17v16h20q8 0 8-8t-8-8z"/>
+            <path d="M200 0h21v27h29V0h21v72h-21V45h-29v27h-21zM281 0h62v17h-41v11h37v16h-37v11h42v17h-63z"/>
+            <use href="#letter-r" x="233"/>
+            <path d="M430 29Q430 0 459 0h16q29 0 29 29v14q0 29-29 29h-16q-29 0-29-29zm21 1v12q0 13 12 13h8q12 0 12-13V30q0-13-12-13h-8q-12 0-12 13z"/>
+            <path d="M504 0h25l13 20 14-20h24l-26 35 26 37h-25l-14-21-14 21h-25l27-37z"/>
+          </g></svg><b>STUDIO</b></span>
+    </a>
+    <nav>
+      <a href="#home" data-i="home" aria-current="location">홈</a>
+      <a href="#projects" data-i="projects">게임 &amp; 앱</a>
+      <a href="#studio" data-i="studio">스튜디오</a>
+    </nav>
+    <div class="language">
+      <svg class="ico" aria-hidden="true"><use href="#globe"/></svg>
+      <select id="locale" aria-label="언어 선택" data-label="language"><option value="ko">KO</option><option value="en">EN</option></select>
+      <svg class="ico caret" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+    <button id="menu" aria-label="메뉴" data-label="menu" aria-expanded="false" aria-controls="mobile-nav">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+    </button>
+  </div>
+  <nav id="mobile-nav" hidden>
+    <a href="#home" data-i="home">홈</a><a href="#projects" data-i="projects">게임 &amp; 앱</a><a href="#studio" data-i="studio">스튜디오</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" data-label="featured" aria-label="추천 작품" aria-roledescription="carousel">
+    <div class="landscape" aria-hidden="true"></div>
+    <div class="wrap stage">
+      <div class="story" aria-live="polite" aria-atomic="true">
+        <p class="kicker"><i class="speed"></i><span id="feature-genre"></span><span class="mid"></span><span id="feature-status"></span></p>
+        <h1>
+          <span id="feature-name"></span>
+          <svg class="jupiter" aria-hidden="true" viewBox="0 0 502 183" fill="currentColor">
+            <defs>
+              <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#f5f9ff"/><stop offset="1" stop-color="#b1bfce"/></linearGradient>
+              <linearGradient id="fire" x2=".22" y2="1"><stop stop-color="#ffad62"/><stop offset=".42" stop-color="#ff7039"/><stop offset="1" stop-color="#ff411a"/></linearGradient>
+            </defs>
+            <g transform="translate(41 6) skewX(-13)" fill-rule="evenodd">
+              <g fill="url(#ice)">
+                <path d="M0 0h53v51L39 65h-57l11-17h38V17H-1z"/>
+                <path d="M60 0h21v47h28V0h21v52l-13 13H73L60 52z"/>
+                <path d="M137 0h57l12 12v24l-12 12h-36v17h-21zm21 17v14h27V17z"/>
+                <path d="M213 0h21v65h-21zM240 0h69v17h-24v48h-21V17h-24z"/>
+                <path d="M315 0h59v16h-38v9h32v14h-32v10h38v16h-59z"/>
+                <path d="M381 0h54l12 12v21l-13 12 14 20h-25l-13-19h-8v19h-21zm21 16v14h24V16z"/>
+              </g>
+              <g fill="url(#fire)" transform="translate(3 75)">
+                <path d="M0 0h31v36h43V0h31v97H74V60H31v37H0z"/>
+                <path d="M115 0h93v23h-62v14h51v22h-51v14h62v24h-93z"/>
+                <path d="M218 0h84l18 18v32l-19 17 22 30h-37l-20-29h-17v29h-31zm31 24v21h40V24z"/>
+                <path d="M330 18 348 0h74l18 18v59l-20 20h-72l-18-18zm31 6v49h48V24z"/>
+                <path d="M309 85 459 12l-51 39 3-9z" fill="#fff4dd"/>
+                <path d="m401 39 4-16 3 13 21 3-20 3-5 16-2-15-15-3z" fill="#fff"/>
+              </g>
+            </g>
+          </svg>
+<svg class="imprint" hidden data-title="Zombie Radar" viewBox="0 0 502 183" aria-hidden="true" fill="#f0f4e8">
+            <defs>
+              <pattern id="wear" width="79" height="37" patternUnits="userSpaceOnUse"><path d="M2 8h23m-9 11h2m30 6h17M4 28h3m18 7h6m-5-19h8M54 4h2" stroke="#041411" stroke-width="1.6"/></pattern>
+              <linearGradient id="scan" x2="0" y2="1"><stop stop-color="#bbffe2"/><stop offset="1" stop-color="#3ade86"/></linearGradient>
+            </defs>
+            <g font-family="Impact, Arial Black, DejaVu Sans, sans-serif" font-weight="1000" font-size="112" letter-spacing="-5">
+              <text x="0" y="85" textLength="421" lengthAdjust="spacingAndGlyphs">ZOMBIE</text>
+              <text x="0" y="174" textLength="421" lengthAdjust="spacingAndGlyphs" fill="url(#scan)">RADAR</text>
+            </g>
+            <path fill="url(#wear)" d="M3 4h420v172H3z"/>
+            <g transform="translate(116 45)" stroke="#68efae" fill="none">
+              <path d="M0-44v19M-42 0h21M0 44V25M42 0H21" stroke-width="3"/>
+              <circle r="16" stroke-width="2"/><circle r="5" fill="#68efae"/><path d="M0 0 13-12" stroke-width="3"/>
+            </g>
+          </svg>
+          <svg class="imprint" hidden data-title="NumberWorld" viewBox="0 0 502 183" aria-hidden="true" fill="#fffbef">
+            <defs><linearGradient id="sunshine" x2="0" y2="1"><stop stop-color="#fffbd5"/><stop offset=".5" stop-color="#ffda45"/><stop offset="1" stop-color="#ffa207"/></linearGradient></defs>
+            <g font-family="Arial Rounded MT Bold,Segoe UI,DejaVu Sans,Arial,sans-serif" font-weight="1000" font-size="98" letter-spacing="-4" stroke-linejoin="round" paint-order="stroke fill" stroke-width="11" transform="translate(8 0) rotate(-3 225 80)">
+              <text x="0" y="81" textLength="422" lengthAdjust="spacingAndGlyphs" stroke="#105bb4" stroke-width="15">NUMBER</text>
+              <text x="0" y="76" textLength="422" lengthAdjust="spacingAndGlyphs" stroke="#2593e7">NUMBER</text>
+              <text x="42" y="166" textLength="385" lengthAdjust="spacingAndGlyphs" stroke="#913e13" stroke-width="16">WORLD</text>
+              <text x="42" y="160" textLength="385" lengthAdjust="spacingAndGlyphs" stroke="#c96204" fill="url(#sunshine)">WORLD</text>
+            </g>
+            <path fill="#fff6a7" d="m23 113 6 19 16 5-16 5-6 19-6-19-16-5 16-5zm435-84 5 12 12 5-12 4-5 13-4-13-13-4 13-5z"/>
+          </svg>
+          <svg class="imprint" hidden data-title="NumberUniverse" viewBox="0 0 502 183" aria-hidden="true" fill="#fffbee" font-family="Georgia,Times New Roman,serif">
+            <defs><linearGradient id="lilac" x2="0" y2="1"><stop stop-color="#ffe6aa"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#c6afff"/></linearGradient></defs>
+            <path fill="#ffdc9c" d="m247 0 4 16 12 3-12 4-4 15-4-15-12-4 12-3zM7 46h90v1H7zm389 0h90v1h-90z"/>
+            <text x="121" y="60" font-size="31" letter-spacing="10" textLength="265" lengthAdjust="spacingAndGlyphs">NUMBER</text>
+            <text x="0" y="135" font-size="86" letter-spacing="-2" textLength="494" lengthAdjust="spacingAndGlyphs" fill="url(#lilac)">UNIVERSE</text>
+            <path d="M2 156q186 36 462-88Q212 196 2 156" fill="#ffdb93"/>
+            <path fill="#ffedce" d="m385 88 4 17 15 3-15 3-4 16-4-16-14-3 14-3z"/>
+          </svg>
+          <svg class="imprint" hidden data-title="SnakeDragon" viewBox="0 0 502 183" aria-hidden="true">
+            <defs><linearGradient id="jade" x2="0" y2="1"><stop stop-color="#ffffe2"/><stop offset=".5" stop-color="#ffdf80"/><stop offset="1" stop-color="#ffa827"/></linearGradient></defs>
+            <g font-family="Georgia,Times New Roman,serif" font-weight="bold" font-style="italic" letter-spacing="-5" stroke="#0a3829" stroke-width="7" stroke-linejoin="round" paint-order="stroke fill">
+              <text x="13" y="79" font-size="98" fill="#dcffbf" textLength="316" lengthAdjust="spacingAndGlyphs">SNAKE</text>
+              <text x="37" y="165" font-size="114" fill="url(#jade)" textLength="450" lengthAdjust="spacingAndGlyphs">DRAGON</text>
+            </g>
+            <path fill="#ffda73" d="M0 95Q20 68 69 86Q31 83 0 95M300 84Q394 73 455 16Q422 65 375 76Q433 72 475 42Q435 93 300 84"/>
+          </svg>
+          <svg class="imprint" hidden data-title="AIR 탐사실" viewBox="0 0 502 183" aria-hidden="true" font-family="Segoe UI,Arial,sans-serif">
+            <path d="M6 58V23h34m386 0h34v35M6 125v35h34m386 0h34v-35" fill="none" stroke="#61ddff" stroke-width="4"/>
+            <text x="28" y="123" font-size="96" font-weight="900" textLength="155" lengthAdjust="spacingAndGlyphs" fill="#87ebff" font-style="italic">AIR</text>
+            <text x="199" y="122" font-size="85" font-weight="900" textLength="239" lengthAdjust="spacingAndGlyphs" fill="white">탐사실</text>
+          </svg>
+        </h1>
+        <p id="feature-summary"></p>
+      </div>
+      <div class="actions">
+        <button class="primary" id="feature-detail" aria-haspopup="dialog"><span data-i="more">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#forward"/></svg></button>
+        <button class="see" id="feature-art" data-label="art" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg><span data-i="art">키아트 보기</span></button>
+      </div>
+      <div class="rail">
+        <div class="pager">
+          <button id="feature-prev" class="circ" data-label="prev"><svg class="ico" aria-hidden="true"><use href="#prev"/></svg></button>
+          <button id="feature-next" class="circ" data-label="next"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+          <div class="position" aria-hidden="true"><strong id="now"></strong><div class="barline"><i></i></div><span id="max"></span></div>
+        </div>
+        <div id="picks" role="group" data-label="choose"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap catalog" id="projects" aria-labelledby="catalog-title">
+    <div class="toolbar">
+      <h2 id="catalog-title"><span data-i="projects">게임 &amp; 앱</span> <span id="count"></span></h2>
+      <div class="filters" role="group" data-label="filter" aria-label="진행 상태">
+        <button data-filter="all" aria-pressed="true" data-i="all">전체</button>
+        <button data-filter="development" aria-pressed="false" data-i="development">개발 중</button>
+        <button data-filter="testing" aria-pressed="false" data-i="testing">테스트 중</button>
+        <button data-filter="released" aria-pressed="false" data-i="released">출시</button>
+      </div>
+      <div class="views" role="group" data-label="view" aria-label="보기 방식">
+        <button data-view="grid" aria-pressed="true" data-label="grid" aria-label="카드 보기"><svg class="ico" aria-hidden="true"><use href="#tiles"/></svg></button>
+        <button data-view="icons" aria-pressed="false" data-label="icons" aria-label="아이콘 보기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01"/></svg></button>
+        <button data-view="list" aria-pressed="false" data-label="list" aria-label="목록 보기"><svg class="ico" aria-hidden="true"><use href="#rows"/></svg></button>
+      </div>
+    </div>
+    <div class="sr" id="announce" role="status"></div>
+    <div id="cards" class="grid"></div>
+    <div id="empty" hidden><p data-i="empty">아직 출시된 프로젝트가 없습니다.</p><button data-i="show" id="reset">전체 프로젝트 보기</button></div>
+    <p id="error" role="alert" hidden data-i="error">프로젝트 정보를 불러올 수 없습니다.</p>
+    <noscript>프로젝트를 보려면 자바스크립트를 켜 주세요.</noscript>
+  </section>
+<section class="about" id="studio" aria-labelledby="studio-title">
+    <div class="wrap about-inner">
+      <div class="words">
+        <div class="overline"><i class="speed"></i> OUR STUDIO</div>
+        <h2 id="studio-title">AIRHEROX <span>Studio</span></h2>
+        <p data-i="about">목성의 궤도에서 숫자로 지은 마을까지. AIRHEROX Studio는 손끝으로 탐험하는 게임과 앱을 만듭니다.</p>
+      </div>
+      <div class="numbers">
+        <dl class="stats">
+          <div><dt data-i="total">전체 프로젝트</dt><dd id="total">–</dd></div>
+          <div><dt data-i="ready">준비 중</dt><dd id="ready">–</dd></div>
+          <div><dt data-i="released">출시</dt><dd id="released">–</dd></div>
+        </dl>
+        <details class="guide">
+          <summary data-i="guide">진행 상태 안내</summary>
+          <p><b data-state="development" data-i="development">개발 중</b><span data-i="devInfo">기능과 콘텐츠를 만들고 있어요.</span></p>
+          <p><b data-state="testing" data-i="testing">테스트 중</b><span data-i="testInfo">내부에서 플레이와 동작을 확인하고 있어요.</span></p>
+          <p><b data-state="released" data-i="released">출시</b><span data-i="releaseInfo">공식 공개 링크에서 이용할 수 있어요.</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><small>© AIRHEROX Studio</small><a href="#home"><span data-i="up">맨 위로</span><svg class="ico" aria-hidden="true"><use href="#up"/></svg></a></div></footer>
+<template id="card">
+  <button class="card" aria-haspopup="dialog">
+    <span class="art"><img alt=""></span>
+    <span class="badge"></span>
+    <span class="copy">
+      <span class="genre"></span>
+      <span class="name"></span>
+      <span class="summary"></span>
+    </span>
+    <svg class="ico arrow" aria-hidden="true"><use href="#arrow"/></svg>
+  </button>
+</template>
+<dialog id="project" aria-labelledby="app-name">
+  <form method="dialog"><button class="circ" autofocus data-label="close" aria-label="닫기"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></form>
+  <button id="cover-open" data-label="art"><img id="cover" alt=""><span><svg class="ico" aria-hidden="true"><use href="#expand"/></svg><span data-i="art">키아트 보기</span></span></button>
+  <div class="details">
+    <div class="identity"><span id="app-genre"></span><b id="app-state"></b></div>
+    <h2 id="app-name"></h2>
+    <p id="app-detail"></p>
+    <div id="links"></div>
+    <div class="meta"><p id="app-note"></p><span><span data-i="updated">정보 업데이트</span> <time></time></span></div>
+  </div>
+  <div class="switch"><button id="project-prev"><svg class="ico" aria-hidden="true"><use href="#prev"/></svg><span></span></button><button id="project-next"><span></span><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button></div>
+</dialog>
+<dialog id="gallery" aria-labelledby="art-label">
+  <form method="dialog"><button class="circ" autofocus data-label="close"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></form>
+  <img id="full-art" alt="">
+  <div class="gallery-bar">
+    <div><h2 id="art-label"></h2><p data-i="disclaimer">작품 소개용 콘셉트 아트입니다. 실제 플레이 화면과 다를 수 있습니다.</p></div>
+    <button id="gallery-prev" class="circ" data-label="prev"><svg class="ico" aria-hidden="true"><use href="#prev"/></svg></button>
+    <button id="gallery-next" class="circ" data-label="next"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+  </div>
+</dialog>
+</body>
+</html>

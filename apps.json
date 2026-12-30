@@ -1,0 +1,160 @@
+{
+  "apps": [
+    {
+      "id": "jupiter-hero",
+      "name": {
+        "ko": "Jupiter Hero",
+        "en": "Jupiter Hero"
+      },
+      "status": "testing",
+      "genre": {
+        "ko": "우주 슈팅",
+        "en": "Space shooter"
+      },
+      "summary": {
+        "ko": "목성의 마지막 방어선에서 적의 포위망을 돌파하세요.",
+        "en": "Break through enemy lines at Jupiter’s last stronghold."
+      },
+      "detail": {
+        "ko": "목성 관문을 지키는 첫 출격부터 혜성 배달길까지, 항로마다 새로운 임무가 기다립니다. 실드로 공격을 막고 보급품을 모아 다음 구역으로 향하세요.",
+        "en": "Defend the gateway to Jupiter, then head out on a comet delivery run. Block attacks with your shield and gather supplies along the way."
+      },
+      "updated": "2026-12-30",
+      "web": null,
+      "play": null,
+      "icon": "art/jupiter.webp",
+      "image": "art/jupiter.webp",
+      "artwork": "original"
+    },
+    {
+      "id": "zombie-radar",
+      "name": {
+        "ko": "Zombie Radar",
+        "en": "Zombie Radar"
+      },
+      "status": "testing",
+      "genre": {
+        "ko": "생존 액션",
+        "en": "Survival action"
+      },
+      "summary": {
+        "ko": "레이더에 잡힌 좀비를 조준하고, 지하철역에서 45초 동안 살아남으세요.",
+        "en": "Track the approaching horde and survive 45 seconds in a subway station."
+      },
+      "detail": {
+        "ko": "레이더로 사각지대를 살피며 어느 쪽을 먼저 막을지 결정하세요. 가상 전투에서는 카메라와 위치 권한 없이도 좀비를 상대할 수 있습니다.",
+        "en": "Watch your blind spots and decide which way to turn first. Virtual combat works without camera or location access."
+      },
+      "updated": "2026-12-30",
+      "web": null,
+      "play": null,
+      "icon": "art/radar.webp",
+      "image": "art/radar.webp",
+      "artwork": "original"
+    },
+    {
+      "id": "numberworld",
+      "name": {
+        "ko": "NumberWorld",
+        "en": "NumberWorld"
+      },
+      "status": "development",
+      "genre": {
+        "ko": "3D 샌드박스",
+        "en": "3D sandbox"
+      },
+      "summary": {
+        "ko": "숫자만큼 쌓이는 큐브로 나만의 마을을 짓고 탐험하세요.",
+        "en": "Build a village one number at a time, then step inside to explore."
+      },
+      "detail": {
+        "ko": "숫자 친구를 합치거나 나누면 눈앞의 큐브가 다시 모양을 잡습니다. 건물을 지으며 같은 수를 얼마나 다양한 모양으로 만들 수 있는지 발견해 보세요.",
+        "en": "Split and combine number friends to rearrange their cubes. See how many different buildings you can make from the same number of blocks."
+      },
+      "updated": "2026-12-30",
+      "web": null,
+      "play": null,
+      "icon": "art/world.webp",
+      "image": "art/world.webp",
+      "artwork": "original"
+    },
+    {
+      "id": "numberuniverse",
+      "name": {
+        "ko": "NumberUniverse",
+        "en": "NumberUniverse"
+      },
+      "status": "development",
+      "genre": {
+        "ko": "학습 어드벤처",
+        "en": "Learning adventure"
+      },
+      "summary": {
+        "ko": "숫자 모험을 떠나 별을 만들고 새로운 생명을 만나세요.",
+        "en": "Set out on a number quest, create stars and discover new life."
+      },
+      "detail": {
+        "ko": "그림 지도를 펼쳐 동료와 모험을 골라 보세요. 사물을 직접 세고 재료를 조합하며 나만의 우주를 채워 갑니다.",
+        "en": "Pick a quest with a companion on the illustrated map. Count objects and combine materials to fill your own universe."
+      },
+      "updated": "2026-12-30",
+      "web": null,
+      "play": null,
+      "icon": "art/universe.webp",
+      "image": "art/universe.webp",
+      "artwork": "original"
+    },
+    {
+      "id": "snake-dragon",
+      "name": {
+        "ko": "SnakeDragon",
+        "en": "SnakeDragon"
+      },
+      "status": "testing",
+      "genre": {
+        "ko": "성장 어드벤처",
+        "en": "Adventure"
+      },
+      "summary": {
+        "ko": "작은 뱀으로 출발해 열매를 모으고 커다란 용으로 자라세요.",
+        "en": "Start as a tiny snake and collect fruit to grow into a dragon."
+      },
+      "detail": {
+        "ko": "열매를 먹으면 몸이 한 마디씩 길어지고 뿔과 깃이 돋아납니다. 길어진 꼬리를 지키며 다음 열매까지 갈 길을 찾아보세요.",
+        "en": "Each piece of fruit extends your tail. Watch for new horns and feathers as you steer around danger and protect your growing tail."
+      },
+      "updated": "2026-12-30",
+      "web": null,
+      "play": null,
+      "icon": "art/dragon.webp",
+      "image": "art/dragon.webp",
+      "artwork": "original"
+    },
+    {
+      "id": "air-lab",
+      "name": {
+        "ko": "AIR 탐사실",
+        "en": "AIR 탐사실"
+      },
+      "status": "development",
+      "genre": {
+        "ko": "AR 실험 앱",
+        "en": "AR experiment"
+      },
+      "summary": {
+        "ko": "카메라와 위치 센서로 주변 공간과 거리를 탐색해 보세요.",
+        "en": "Explore space and distance with a camera and location sensors."
+      },
+      "detail": {
+        "ko": "카메라로 보는 공간에 가상의 물체를 놓아 보세요. GPS 거리 보기에서는 목적지까지의 거리와 방향이 움직임에 따라 어떻게 달라지는지 살펴볼 수 있습니다.",
+        "en": "Place a virtual object in your surroundings, then try the GPS view to see how distance and direction change as you move."
+      },
+      "updated": "2026-12-30",
+      "web": null,
+      "play": null,
+      "icon": "art/probe.webp",
+      "image": "art/probe.webp",
+      "artwork": "original"
+    }
+  ]
+}
