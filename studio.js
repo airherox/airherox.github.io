@@ -6,6 +6,7 @@
     ko: {
       home:'홈', projects:'게임 & 앱', studio:'스튜디오', menu:'메뉴', language:'언어 선택',
       more:'자세히 보기',art:'키아트 보기',prev:'이전 작품',next:'다음 작품',choose:'작품 선택',featured:'추천 작품',
+      screens:'개발 중인 게임 화면',prevShot:'이전 화면',nextShot:'다음 화면',
       disclaimer:'작품 소개용 콘셉트 아트입니다. 실제 플레이 화면과 다를 수 있습니다.',
       total:'전체 프로젝트', ready:'준비 중', released:'출시', development:'개발 중', testing:'테스트 중',
       all:'전체', filter:'진행 상태', view:'보기 방식', grid:'카드 보기', list:'목록 보기', icons:'아이콘 보기',
@@ -19,6 +20,7 @@
     en: {
       home:'Home', projects:'Games & Apps', studio:'Studio', menu:'Menu', language:'Select language',
       more:'View details',art:'View key art',prev:'Previous project',next:'Next project',choose:'Choose project',featured:'Featured projects',
+      screens:'In-game screenshots',prevShot:'Previous screenshot',nextShot:'Next screenshot',
       disclaimer:'Concept art for the project. Actual gameplay may differ.',
       total:'Projects', ready:'Upcoming', released:'Released', development:'In progress', testing:'Testing',
       all:'All', filter:'Project status', view:'View', grid:'Card view', list:'List view', icons:'Icon view',
@@ -67,10 +69,14 @@
     const item = apps[active], name = item.name[lang];
     hero.dataset.key = item.id;
     hero.dataset.length = name.length > 16 ? 'long' : 'normal';
-    hero.classList.toggle('flagship',item.id==='jupiter-hero' && name==='Jupiter Hero');
-    const marks = all('.imprint');
-    marks.forEach(mark=>mark.toggleAttribute('hidden',mark.dataset.title!==name));
-    hero.classList.toggle('lettered',marks.some(mark=>mark.dataset.title===name));
+    const logo = $('#feature-logo');
+    logo.hidden = !item.logo;
+    if (item.logo) logo.src = art(item.logo);
+    else logo.removeAttribute('src');
+    hero.classList.toggle('flagship',!item.logo && item.id==='jupiter-hero' && name==='Jupiter Hero');
+    const marks = all('svg.imprint');
+    marks.forEach(mark=>mark.toggleAttribute('hidden',!!item.logo || mark.dataset.title!==name));
+    hero.classList.toggle('lettered',!!item.logo || marks.some(mark=>mark.dataset.title===name));
     const container = $('.landscape');
     if(container.dataset.active !== item.id){
       const image = new Image();
@@ -98,14 +104,42 @@
     const strip=$('#picks'), pick=strip.children[active];
     if (pick && strip.scrollWidth>strip.clientWidth) strip.scrollLeft=pick.offsetLeft-(strip.clientWidth-pick.clientWidth)/2;
   }
-  function showArt(index) {
-    if(!apps) return;
-    artworkIndex=wrapIndex(index);
-    const item=apps[artworkIndex];
-    $('#full-art').src=art(item.image);
-    $('#full-art').alt=item.name[lang];
-    text('#art-label',item.name[lang]);
-    if(!gallery.open) gallery.showModal();
+  let screenshots = null;
+  function showArt(index, shots = null) {
+    if (!apps) return;
+    screenshots = shots;
+    const group = shots || apps;
+    artworkIndex = (index + group.length) % group.length;
+    const item = group[artworkIndex];
+    const title = shots ? item.caption[lang] : item.name[lang];
+    const image = $('#full-art');
+    image.src = art(item.image);
+    image.alt = title;
+    text('#art-label', shots ? title+' · '+(artworkIndex+1)+' / '+group.length : title);
+    text('#art-description', shots ? item.description[lang] : t('disclaimer'));
+    for (const direction of ['prev','next']) {
+      const button = $('#gallery-'+direction);
+      button.hidden = group.length < 2;
+      button.setAttribute('aria-label',t(shots ? direction+'Shot' : direction));
+    }
+    if (!gallery.open) gallery.showModal();
+  }
+  const stepGallery = n => showArt(artworkIndex+n, screenshots);
+  function renderScreens(shots = []) {
+    $('#screens').hidden = !shots.length;
+    $('#screen-list').replaceChildren(...shots.map((shot,index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-haspopup','dialog');
+      button.setAttribute('aria-label',shot.caption[lang]);
+      button.title = shot.caption[lang];
+      const image = new Image();
+      image.alt = '';
+      image.src = art(shot.image);
+      button.append(image);
+      button.addEventListener('click',()=>showArt(index,shots));
+      return button;
+    }));
   }
   function stepDialog(n){
     openProject(apps[wrapIndex(detailIndex+n)]);
@@ -116,7 +150,7 @@
   }
   control('feature',n=>feature(active+n));
   control('project',stepDialog);
-  control('gallery',n=>showArt(artworkIndex+n));
+  control('gallery',stepGallery);
   $('#feature-detail').onclick=()=>{if(apps)openProject(apps[active])};
   $('#feature-art').onclick=()=>showArt(active);
   $('#cover-open').onclick=()=>showArt(detailIndex);
@@ -135,12 +169,12 @@
   }
   swipe(hero,n=>feature(active+n));
   swipe($('#cover-open'),stepDialog);
-  swipe(gallery,n=>showArt(artworkIndex+n));
+  swipe(gallery,stepGallery);
   document.addEventListener('keydown',e=>{
     if(!apps || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest('select,input,textarea'))return;
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
     const n=e.key==='ArrowLeft'?-1:1;
-    if(gallery.open)showArt(artworkIndex+n);
+    if(gallery.open)stepGallery(n);
     else if(dialog.open)stepDialog(n);
     else if(hero.contains(e.target)|| (e.target===document.body && scrollY<hero.clientHeight/2)){
       feature(active+n);
@@ -169,6 +203,7 @@
     text('#app-name', item.name[lang]);
     text('#app-genre', item.genre[lang]);
     text('#app-detail', item.summary[lang] + ' ' + item.detail[lang]);
+    renderScreens(item.screenshots);
     badge($('#app-state'), item.status);
     text('time', item.updated.replaceAll('-', '.'));
     $('time').dateTime = item.updated;
@@ -279,6 +314,25 @@
     if (!response.ok) throw Error('catalog');
     return response.json();
   }
-  load().then(data => { apps = data.apps; active = 0; refreshFeature(); render(); highlight(); })
+  function linkedIndex() {
+    const key = location.hash.slice(1);
+    if (!key || document.getElementById(key)) return -1;
+    return apps.findIndex(item => item.id === key);
+  }
+  addEventListener('hashchange', () => {
+    if (!apps) return;
+    const index = linkedIndex();
+    if (index !== -1) {
+      feature(index);
+      scrollTo(0,0);
+    }
+  });
+  load().then(data => {
+    apps = data.apps;
+    active = Math.max(0,linkedIndex());
+    refreshFeature();
+    render();
+    highlight();
+  })
     .catch(() => { $('#error').hidden = false; });
 })();

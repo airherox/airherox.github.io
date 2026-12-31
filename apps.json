@@ -155,6 +155,101 @@
       "icon": "art/probe.webp",
       "image": "art/probe.webp",
       "artwork": "original"
+    },
+    {
+      "id": "wondergate",
+      "name": {
+        "ko": "원더게이트",
+        "en": "WONDERGATE"
+      },
+      "status": "development",
+      "genre": {
+        "ko": "3D 판타지 놀이터",
+        "en": "3D fantasy playground"
+      },
+      "summary": {
+        "ko": "호랑이 호두와 함께 하늘과 섬에 숨은 보물 15개를 찾아보세요.",
+        "en": "Fly with Hodu the tiger and hunt for 15 treasures in the sky and on the islands."
+      },
+      "detail": {
+        "ko": "십이지 동물 중 하나를 골라 꾸미고 세 광장에서 아홉 가지 놀이를 즐겨요. 구름 사이에는 하늘 보물 6개가, 공룡숲·달콤구름·산호빛 섬에는 각각 3개의 보물이 숨어 있어요.",
+        "en": "Dress up one of twelve zodiac animals and try nine games across three plazas. Look for six treasures in the clouds, then land on Dino Forest, Candy Cloud and Coral Glow to find three more on each island."
+      },
+      "updated": "2026-12-31",
+      "web": null,
+      "play": null,
+      "icon": "art/wondergate-icon.webp",
+      "image": "art/wondergate.webp",
+      "logo": "art/wondergate-logo.webp",
+      "artwork": "original",
+      "screenshots": [
+        {
+          "image": "art/wondergate-heroes.webp",
+          "caption": {
+            "ko": "십이지 탐험가",
+            "en": "Zodiac explorers"
+          },
+          "description": {
+            "ko": "십이지 동물 중 하나를 골라 별명을 짓고 표정과 목도리를 바꿔 보세요.",
+            "en": "Choose a zodiac animal, give it a nickname and pick its expression and scarf."
+          }
+        },
+        {
+          "image": "art/wondergate-treasure.webp",
+          "caption": {
+            "ko": "하늘 보물 찾기",
+            "en": "Sky treasures"
+          },
+          "description": {
+            "ko": "날개·로켓·비행기·글라이더로 날아올라요. 도감에서 ‘찾으러 날기’를 누르면 보물까지 안내해 줘요.",
+            "en": "Take off with wings, a rocket, a plane or a glider. Choose a clue in the treasure book for a guided flight."
+          }
+        },
+        {
+          "image": "art/wondergate-island.webp",
+          "caption": {
+            "ko": "공룡숲 섬",
+            "en": "Dino Forest"
+          },
+          "description": {
+            "ko": "아기 공룡이 사는 섬에 내려 알 둥지와 커다란 꽃을 찾아보세요. 금빛이 반짝이는 곳에 보물이 있어요.",
+            "en": "Walk between dinosaur nests and giant flowers. A golden sparkle marks a hidden treasure."
+          }
+        },
+        {
+          "image": "art/wondergate-candy.webp",
+          "caption": {
+            "ko": "달콤구름 섬",
+            "en": "Candy Cloud"
+          },
+          "description": {
+            "ko": "딸기 케이크 주변에 숨은 보물을 찾아보세요. ‘보물 단서’에서 ‘찾아가기’를 누르면 탐험가가 걸어서 찾아가요.",
+            "en": "Look around the strawberry cake. Choose a clue to have your explorer walk to the treasure."
+          }
+        },
+        {
+          "image": "art/wondergate-coral.webp",
+          "caption": {
+            "ko": "산호빛 섬",
+            "en": "Coral Glow"
+          },
+          "description": {
+            "ko": "커다란 조개 주변을 탐험해 보세요. 찾은 보물은 탐험 일지의 섬 보물 도감에 남아요.",
+            "en": "Explore the giant seashell. The island collection in your journal keeps track of each find."
+          }
+        },
+        {
+          "image": "art/wondergate-photo.webp",
+          "caption": {
+            "ko": "달고래 분수",
+            "en": "Moon Whale Fountain"
+          },
+          "description": {
+            "ko": "여섯 곳의 명소에서 탐험가와 사진을 찍어 보세요. 별명과 조작 버튼이 없는 사진으로 저장돼요.",
+            "en": "Pose at six scenic spots and save a photo without the name tag or controls."
+          }
+        }
+      ]
     }
   ]
 }
