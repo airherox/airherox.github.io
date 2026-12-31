@@ -141,7 +141,7 @@
       </div>
       <div class="actions">
         <button class="primary" id="feature-detail" aria-haspopup="dialog"><span data-i="more">자세히 보기</span><svg class="ico" aria-hidden="true"><use href="#forward"/></svg></button>
-        <button class="see" id="feature-art" data-label="art" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg><span data-i="art">키아트 보기</span></button>
+        <button class="see" id="feature-art" data-label="art" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg><span data-i="art">홍보 이미지</span><b class="art-count" aria-hidden="true"></b></button>
       </div>
       <div class="rail">
         <div class="pager">
@@ -213,11 +213,16 @@
 </template>
 <dialog id="project" aria-labelledby="app-name">
   <form method="dialog"><button class="circ" autofocus data-label="close" aria-label="닫기"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></form>
-  <button id="cover-open" data-label="art"><img id="cover" alt=""><span><svg class="ico" aria-hidden="true"><use href="#expand"/></svg><span data-i="art">키아트 보기</span></span></button>
+  <button id="cover-open" data-label="art"><img id="cover" alt=""><span><svg class="ico" aria-hidden="true"><use href="#expand"/></svg><span data-i="art">홍보 이미지</span><b class="art-count" aria-hidden="true"></b></span></button>
   <div class="details">
     <div class="identity"><span id="app-genre"></span><b id="app-state"></b></div>
     <h2 id="app-name"></h2>
     <p id="app-detail"></p>
+    <p id="app-news" hidden></p>
+    <section id="promos" aria-labelledby="promo-heading" hidden>
+      <h3 id="promo-heading" data-i="art">홍보 이미지</h3>
+      <div id="promo-list"></div>
+    </section>
     <section id="screens" aria-labelledby="screen-heading" hidden>
       <h3 id="screen-heading" data-i="screens">개발 중인 게임 화면</h3>
       <div id="screen-list"></div>
@@ -227,11 +232,14 @@
   </div>
   <div class="switch"><button id="project-prev"><svg class="ico" aria-hidden="true"><use href="#prev"/></svg><span></span></button><button id="project-next"><span></span><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button></div>
 </dialog>
-<dialog id="gallery" aria-labelledby="art-label">
+<dialog id="gallery" aria-labelledby="art-label" aria-describedby="art-description">
   <form method="dialog"><button class="circ" autofocus data-label="close"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></form>
+  <img id="art-glow" alt="" aria-hidden="true">
+  <select id="art-project" data-label="choose" hidden></select>
   <img id="full-art" alt="">
+  <div id="filmstrip" role="group" data-label="art" hidden></div>
   <div class="gallery-bar">
-    <div aria-live="polite" aria-atomic="true"><h2 id="art-label"></h2><p id="art-description">작품 소개용 콘셉트 아트입니다. 실제 플레이 화면과 다를 수 있습니다.</p></div>
+    <div aria-live="polite" aria-atomic="true"><h2><span id="art-position"></span><span id="art-label"></span></h2><p id="art-description">작품 소개용 콘셉트 아트입니다. 실제 플레이 화면과 다를 수 있습니다.</p></div>
     <button id="gallery-prev" class="circ" data-label="prev"><svg class="ico" aria-hidden="true"><use href="#prev"/></svg></button>
     <button id="gallery-next" class="circ" data-label="next"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
   </div>

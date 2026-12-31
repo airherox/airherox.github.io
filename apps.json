@@ -19,12 +19,34 @@
         "ko": "목성 관문을 지키는 첫 출격부터 혜성 배달길까지, 항로마다 새로운 임무가 기다립니다. 실드로 공격을 막고 보급품을 모아 다음 구역으로 향하세요.",
         "en": "Defend the gateway to Jupiter, then head out on a comet delivery run. Block attacks with your shield and gather supplies along the way."
       },
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "web": null,
       "play": null,
       "icon": "art/jupiter.webp",
       "image": "art/jupiter.webp",
-      "artwork": "original"
+      "artwork": "original",
+      "promo": {
+        "coverTitle": {
+          "ko": "목성의 마지막 방어선",
+          "en": "Jupiter’s last line of defense"
+        },
+        "more": [
+          {
+            "image": "art/jupiter-2.webp",
+            "caption": {
+              "ko": "실드 전개",
+              "en": "Shields up"
+            }
+          },
+          {
+            "image": "art/jupiter-3.webp",
+            "caption": {
+              "ko": "혜성 배달길",
+              "en": "Comet run"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "zombie-radar",
@@ -45,12 +67,34 @@
         "ko": "레이더로 사각지대를 살피며 어느 쪽을 먼저 막을지 결정하세요. 가상 전투에서는 카메라와 위치 권한 없이도 좀비를 상대할 수 있습니다.",
         "en": "Watch your blind spots and decide which way to turn first. Virtual combat works without camera or location access."
       },
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "web": null,
       "play": null,
       "icon": "art/radar.webp",
       "image": "art/radar.webp",
-      "artwork": "original"
+      "artwork": "original",
+      "promo": {
+        "coverTitle": {
+          "ko": "지하철역의 45초",
+          "en": "45 seconds underground"
+        },
+        "more": [
+          {
+            "image": "art/radar-2.webp",
+            "caption": {
+              "ko": "레이더에 뜬 네 개의 신호",
+              "en": "Four signals on the radar"
+            }
+          },
+          {
+            "image": "art/radar-3.webp",
+            "caption": {
+              "ko": "승강장 추격전",
+              "en": "Platform pursuit"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "numberworld",
@@ -71,12 +115,34 @@
         "ko": "숫자 친구를 합치거나 나누면 눈앞의 큐브가 다시 모양을 잡습니다. 건물을 지으며 같은 수를 얼마나 다양한 모양으로 만들 수 있는지 발견해 보세요.",
         "en": "Split and combine number friends to rearrange their cubes. See how many different buildings you can make from the same number of blocks."
       },
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "web": null,
       "play": null,
       "icon": "art/world.webp",
       "image": "art/world.webp",
-      "artwork": "original"
+      "artwork": "original",
+      "promo": {
+        "coverTitle": {
+          "ko": "첫 번째 큐브",
+          "en": "The first cube"
+        },
+        "more": [
+          {
+            "image": "art/world-2.webp",
+            "caption": {
+              "ko": "시냇가에서 만난 숫자 친구들",
+              "en": "Friends by the stream"
+            }
+          },
+          {
+            "image": "art/world-3.webp",
+            "caption": {
+              "ko": "노을빛 구름 마을",
+              "en": "A village above the clouds"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "numberuniverse",
@@ -97,12 +163,34 @@
         "ko": "그림 지도를 펼쳐 동료와 모험을 골라 보세요. 사물을 직접 세고 재료를 조합하며 나만의 우주를 채워 갑니다.",
         "en": "Pick a quest with a companion on the illustrated map. Count objects and combine materials to fill your own universe."
       },
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "web": null,
       "play": null,
       "icon": "art/universe.webp",
       "image": "art/universe.webp",
-      "artwork": "original"
+      "artwork": "original",
+      "promo": {
+        "coverTitle": {
+          "ko": "별을 찾아서",
+          "en": "In search of stars"
+        },
+        "more": [
+          {
+            "image": "art/universe-2.webp",
+            "caption": {
+              "ko": "손끝에서 태어난 별",
+              "en": "A star is born"
+            }
+          },
+          {
+            "image": "art/universe-3.webp",
+            "caption": {
+              "ko": "낯선 행성의 새 친구",
+              "en": "A friend on a distant planet"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "snake-dragon",
@@ -123,12 +211,34 @@
         "ko": "열매를 먹으면 몸이 한 마디씩 길어지고 뿔과 깃이 돋아납니다. 길어진 꼬리를 지키며 다음 열매까지 갈 길을 찾아보세요.",
         "en": "Each piece of fruit extends your tail. Watch for new horns and feathers as you steer around danger and protect your growing tail."
       },
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "web": null,
       "play": null,
       "icon": "art/dragon.webp",
       "image": "art/dragon.webp",
-      "artwork": "original"
+      "artwork": "original",
+      "promo": {
+        "coverTitle": {
+          "ko": "용과 붉은 열매",
+          "en": "The dragon and the red fruit"
+        },
+        "more": [
+          {
+            "image": "art/dragon-2.webp",
+            "caption": {
+              "ko": "아기 뱀이 발견한 첫 열매",
+              "en": "The little snake’s first fruit"
+            }
+          },
+          {
+            "image": "art/dragon-3.webp",
+            "caption": {
+              "ko": "노을 속을 나는 용",
+              "en": "Flight at sunset"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "air-lab",
@@ -149,12 +259,34 @@
         "ko": "카메라로 보는 공간에 가상의 물체를 놓아 보세요. GPS 거리 보기에서는 목적지까지의 거리와 방향이 움직임에 따라 어떻게 달라지는지 살펴볼 수 있습니다.",
         "en": "Place a virtual object in your surroundings, then try the GPS view to see how distance and direction change as you move."
       },
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "web": null,
       "play": null,
       "icon": "art/probe.webp",
       "image": "art/probe.webp",
-      "artwork": "original"
+      "artwork": "original",
+      "promo": {
+        "coverTitle": {
+          "ko": "도시 위의 좌표",
+          "en": "City coordinates"
+        },
+        "more": [
+          {
+            "image": "art/probe-2.webp",
+            "caption": {
+              "ko": "책상 위에 놓인 가상 큐브",
+              "en": "A virtual cube on the desk"
+            }
+          },
+          {
+            "image": "art/probe-3.webp",
+            "caption": {
+              "ko": "등대가 있는 방향",
+              "en": "A bearing to the lighthouse"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "wondergate",
@@ -168,18 +300,18 @@
         "en": "3D fantasy playground"
       },
       "summary": {
-        "ko": "호랑이 호두와 함께 하늘과 섬에 숨은 보물 15개를 찾아보세요.",
-        "en": "Fly with Hodu the tiger and hunt for 15 treasures in the sky and on the islands."
+        "ko": "하늘과 섬을 오가며 숨겨진 보물 15개를 찾아보세요.",
+        "en": "Fly between floating islands and hunt for 15 hidden treasures."
       },
       "detail": {
-        "ko": "십이지 동물 중 하나를 골라 꾸미고 세 광장에서 아홉 가지 놀이를 즐겨요. 구름 사이에는 하늘 보물 6개가, 공룡숲·달콤구름·산호빛 섬에는 각각 3개의 보물이 숨어 있어요.",
-        "en": "Dress up one of twelve zodiac animals and try nine games across three plazas. Look for six treasures in the clouds, then land on Dino Forest, Candy Cloud and Coral Glow to find three more on each island."
+        "ko": "호랑이 호두를 비롯한 십이지 동물 중 하나를 꾸미고 세 광장에서 아홉 가지 놀이를 즐겨요. 하늘에 보물 6개가, 공룡숲·달콤구름·산호빛 섬에 각각 3개가 숨어 있어요.",
+        "en": "Pick Hodu the tiger or another of the twelve zodiac animals. Dress up and try nine games across three plazas. Find six treasures in the sky and three each on Dino Forest, Candy Cloud and Coral Glow."
       },
       "updated": "2026-12-31",
       "web": null,
       "play": null,
       "icon": "art/wondergate-icon.webp",
-      "image": "art/wondergate.webp",
+      "image": "art/wondergate-panda.webp",
       "logo": "art/wondergate-logo.webp",
       "artwork": "original",
       "screenshots": [
@@ -249,7 +381,33 @@
             "en": "Pose at six scenic spots and save a photo without the name tag or controls."
           }
         }
-      ]
+      ],
+      "announcement": {
+        "ko": "십이지 동물과 별개로, 레서판다가 특별 보너스 마스코트로 합류할 예정이에요.",
+        "en": "The red panda will join as a special bonus mascot, separate from the twelve zodiac animals."
+      },
+      "promo": {
+        "coverTitle": {
+          "ko": "별빛 문 앞의 레서판다",
+          "en": "The red panda at the starlit gate"
+        },
+        "more": [
+          {
+            "image": "art/wondergate.webp",
+            "caption": {
+              "ko": "호두의 하늘 보물 찾기",
+              "en": "Hodu’s sky treasure hunt"
+            }
+          },
+          {
+            "image": "art/wondergate-3.webp",
+            "caption": {
+              "ko": "공룡숲에서 처음 만난 날",
+              "en": "A first meeting in Dino Forest"
+            }
+          }
+        ]
+      }
     }
   ]
 }

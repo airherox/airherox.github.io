@@ -5,7 +5,7 @@
   const words = {
     ko: {
       home:'홈', projects:'게임 & 앱', studio:'스튜디오', menu:'메뉴', language:'언어 선택',
-      more:'자세히 보기',art:'키아트 보기',prev:'이전 작품',next:'다음 작품',choose:'작품 선택',featured:'추천 작품',
+      more:'자세히 보기',art:'홍보 이미지',concept:'콘셉트 아트',prevArt:'이전 홍보 이미지',nextArt:'다음 홍보 이미지',prev:'이전 작품',next:'다음 작품',choose:'작품 선택',featured:'추천 작품',
       screens:'개발 중인 게임 화면',prevShot:'이전 화면',nextShot:'다음 화면',
       disclaimer:'작품 소개용 콘셉트 아트입니다. 실제 플레이 화면과 다를 수 있습니다.',
       total:'전체 프로젝트', ready:'준비 중', released:'출시', development:'개발 중', testing:'테스트 중',
@@ -19,7 +19,7 @@
     },
     en: {
       home:'Home', projects:'Games & Apps', studio:'Studio', menu:'Menu', language:'Select language',
-      more:'View details',art:'View key art',prev:'Previous project',next:'Next project',choose:'Choose project',featured:'Featured projects',
+      more:'View details',art:'Artwork',concept:'Concept art',prevArt:'Previous artwork',nextArt:'Next artwork',prev:'Previous project',next:'Next project',choose:'Choose project',featured:'Featured projects',
       screens:'In-game screenshots',prevShot:'Previous screenshot',nextShot:'Next screenshot',
       disclaimer:'Concept art for the project. Actual gameplay may differ.',
       total:'Projects', ready:'Upcoming', released:'Released', development:'In progress', testing:'Testing',
@@ -97,6 +97,7 @@
     text('#feature-genre',item.genre[lang]);
     text('#feature-status',t(item.status));
     text('#feature-summary',item.summary[lang]);
+    artCount($('#feature-art'),item);
     text('#now',num(active+1));
     text('#max',num(apps.length));
     $('.barline i').style.width = ((active+1)/apps.length*100)+'%';
@@ -104,42 +105,86 @@
     const strip=$('#picks'), pick=strip.children[active];
     if (pick && strip.scrollWidth>strip.clientWidth) strip.scrollLeft=pick.offsetLeft-(strip.clientWidth-pick.clientWidth)/2;
   }
-  let screenshots = null;
-  function showArt(index, shots = null) {
-    if (!apps) return;
-    screenshots = shots;
-    const group = shots || apps;
-    artworkIndex = (index + group.length) % group.length;
-    const item = group[artworkIndex];
-    const title = shots ? item.caption[lang] : item.name[lang];
-    const image = $('#full-art');
-    image.src = art(item.image);
-    image.alt = title;
-    text('#art-label', shots ? title+' · '+(artworkIndex+1)+' / '+group.length : title);
-    text('#art-description', shots ? item.description[lang] : t('disclaimer'));
-    for (const direction of ['prev','next']) {
-      const button = $('#gallery-'+direction);
-      button.hidden = group.length < 2;
-      button.setAttribute('aria-label',t(shots ? direction+'Shot' : direction));
-    }
-    if (!gallery.open) gallery.showModal();
+  function posters(item) {
+    const cover = {image:item.image, caption:item.promo?.coverTitle || item.name};
+    return [cover, ...(item.promo?.more || [])];
   }
-  const stepGallery = n => showArt(artworkIndex+n, screenshots);
-  function renderScreens(shots = []) {
-    $('#screens').hidden = !shots.length;
-    $('#screen-list').replaceChildren(...shots.map((shot,index) => {
+  function artCount(button, item) {
+    const count = posters(item).length;
+    button.querySelector('.art-count').textContent = count;
+    button.setAttribute('aria-label',t('art')+' · '+count);
+  }
+  function thumbnails(target, frames, choose, openDialog) {
+    target.replaceChildren(...frames.map((frame,i) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.setAttribute('aria-haspopup','dialog');
-      button.setAttribute('aria-label',shot.caption[lang]);
-      button.title = shot.caption[lang];
+      if (openDialog) button.setAttribute('aria-haspopup','dialog');
+      button.setAttribute('aria-label',frame.caption[lang]);
+      button.title = frame.caption[lang];
       const image = new Image();
       image.alt = '';
-      image.src = art(shot.image);
+      image.src = art(frame.image);
       button.append(image);
-      button.addEventListener('click',()=>showArt(index,shots));
+      button.addEventListener('click',()=>choose(i));
       return button;
     }));
+  }
+  let frames = [], gameplay = false, artworkNote;
+  function stepGallery(n) {
+    if (!frames.length) return;
+    artworkIndex=(artworkIndex+n+frames.length)%frames.length;
+    const frame=frames[artworkIndex], title=frame.caption[lang];
+    const image=$('#full-art');
+    image.src=art(frame.image);
+    image.alt=title;
+    $('#art-glow').src=image.src;
+    text('#art-label',title);
+    text('#art-position',num(artworkIndex+1)+' / '+num(frames.length));
+    text('#art-description',gameplay ? frame.description[lang] : artworkNote);
+    const mini=all('#filmstrip button');
+    mini.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===artworkIndex)));
+    if (mini.length && $('#filmstrip').contains(document.activeElement)) {
+      mini[artworkIndex].focus({preventScroll:true});
+    }
+    if (mini.length && gallery.open) {
+      const strip=$('#filmstrip'), activeFrame=mini[artworkIndex];
+      if (strip.scrollWidth>strip.clientWidth) strip.scrollLeft=activeFrame.offsetLeft-(strip.clientWidth-activeFrame.offsetWidth)/2;
+    }
+    for (const direction of ['prev','next']) {
+      const button = $('#gallery-'+direction);
+      button.hidden = frames.length < 2;
+      button.setAttribute('aria-label',t(direction+(gameplay?'Shot':'Art')));
+    }
+  }
+  function showArt(item, index=0, isGame=false) {
+    gameplay=isGame;
+    artworkNote=item.announcement ? t('concept')+' · '+item.announcement[lang] : t('disclaimer');
+    frames=isGame ? item.screenshots : posters(item);
+    gallery.dataset.key=item.id;
+    const picker=$('#art-project');
+    picker.hidden=isGame;
+    if (!isGame) {
+      picker.replaceChildren(...apps.map(a=>new Option(a.name[lang],a.id)));
+      picker.value=item.id;
+    }
+    const strip=$('#filmstrip');
+    strip.hidden=isGame || frames.length<2;
+    if (strip.hidden) strip.replaceChildren();
+    else thumbnails(strip,frames,i=>stepGallery(i-artworkIndex),false);
+    artworkIndex=index;
+    if (!gallery.open) gallery.showModal();
+    stepGallery(0);
+  }
+  $('#art-project').onchange=e=>{
+    showArt(apps.find(item=>item.id===e.target.value));
+  };
+  function renderMedia(item) {
+    const promos=posters(item), shots=item.screenshots || [];
+    $('#promos').hidden=promos.length<2;
+    $('#screens').hidden=!shots.length;
+    thumbnails($('#promo-list'),item.promo ? promos : [],i=>showArt(item,i),true);
+    thumbnails($('#screen-list'),shots,i=>showArt(item,i,true),true);
+    artCount($('#cover-open'),item);
   }
   function stepDialog(n){
     openProject(apps[wrapIndex(detailIndex+n)]);
@@ -152,12 +197,12 @@
   control('project',stepDialog);
   control('gallery',stepGallery);
   $('#feature-detail').onclick=()=>{if(apps)openProject(apps[active])};
-  $('#feature-art').onclick=()=>showArt(active);
-  $('#cover-open').onclick=()=>showArt(detailIndex);
+  $('#feature-art').onclick=()=>{if(apps)showArt(apps[active])};
+  $('#cover-open').onclick=()=>showArt(apps[detailIndex]);
   function swipe(el, step){
     let at;
     el.addEventListener('touchstart',e=>{
-      at=e.touches.length===1 && !e.target.closest('#picks') ? e.touches[0] : null;
+      at=e.touches.length===1 && !e.target.closest('#picks,select,#filmstrip') ? e.touches[0] : null;
     },{passive:true});
     el.addEventListener('touchend',e=>{
       if(!at||!e.changedTouches.length)return;
@@ -203,7 +248,9 @@
     text('#app-name', item.name[lang]);
     text('#app-genre', item.genre[lang]);
     text('#app-detail', item.summary[lang] + ' ' + item.detail[lang]);
-    renderScreens(item.screenshots);
+    $('#app-news').hidden=!item.announcement;
+    text('#app-news',item.announcement?.[lang] || '');
+    renderMedia(item);
     badge($('#app-state'), item.status);
     text('time', item.updated.replaceAll('-', '.'));
     $('time').dateTime = item.updated;

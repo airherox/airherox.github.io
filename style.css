@@ -165,17 +165,17 @@ dialog .circ{background:#080b10ce;width:42px;height:42px}
 #app-state{font-weight:500}
 #app-name{margin:8px 0 16px;font-size:36px}
 #app-detail{color:#e0e5ee;font-size:16px;line-height:1.85;letter-spacing:-.025em}
-#screens{margin-top:20px}
-#screen-heading{font-size:14px;font-weight:650;letter-spacing:-.018em;margin-bottom:9px}
+#screens,#promos{margin-top:20px}
+#screen-heading,#promo-heading{font-size:14px;font-weight:650;letter-spacing:-.018em;margin-bottom:9px}
 #screen-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 #screen-list:has(>:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:610px){
   #screen-list:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-#screen-list button{border-radius:7px;overflow:hidden;aspect-ratio:1.65;background:#070c18}
-#screen-list img{width:100%;height:100%;object-fit:cover;transition:transform .22s}
-#screen-list button:hover img{transform:scale(1.05)}
-#screen-list button:focus-visible{outline-color:var(--a);outline-offset:2px}
+:is(#screen-list,#promo-list) button{border-radius:7px;overflow:hidden;aspect-ratio:1.65;background:#070c18}
+:is(#screen-list,#promo-list) img{width:100%;height:100%;object-fit:cover;transition:transform .22s}
+:is(#screen-list,#promo-list) button:hover img{transform:scale(1.05)}
+:is(#screen-list,#promo-list) button:focus-visible{outline-color:var(--a);outline-offset:2px}
 .meta{margin-top:22px;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--fade);font-size:13px}
 #links{display:flex;gap:10px}#links a{background:var(--brand);color:#0b0b0d;font-weight:bold;display:flex;align-items:center;gap:8px;padding:11px 20px;margin-top:18px;border-radius:5px}
 .switch{border-top:1px solid var(--line);justify-content:space-between}
@@ -361,7 +361,7 @@ dialog .circ{background:#080b10ce;width:42px;height:42px}
   .hero[data-key="wondergate"]:after{background:linear-gradient(90deg,#050916cc,#080d2655 34%,transparent 58%),linear-gradient(0deg,var(--bg),#080b11cf 7%,transparent 37%,#0307102e)}
 }
 @media(max-width:700px){
-  .hero[data-key="wondergate"] .landscape img{object-position:85% center}
+  .hero[data-key="wondergate"] .landscape img{object-position:80% center}
   #project[data-key="wondergate"] #cover{object-position:right center}
   .hero[data-key="wondergate"]:after{background:linear-gradient(180deg,#0c102f66,transparent 30%,#0a0a1110 48%,#090b10af 73%,var(--bg) 98%)}
 }
@@ -378,9 +378,9 @@ dialog .circ{background:#080b10ce;width:42px;height:42px}
 .gallery-bar>div{min-width:0}
 .gallery-bar button{flex:none}
 @media(max-width:700px){
-  #screens{margin-top:16px}
-  #screen-list{gap:6px}
-  #screen-list button{min-height:44px;aspect-ratio:1.42}
+  #screens,#promos{margin-top:16px}
+  #screen-list,#promo-list{gap:6px}
+  :is(#screen-list,#promo-list) button{min-height:44px;aspect-ratio:1.42}
   .gallery-bar{min-height:108px;padding-block:14px max(16px,env(safe-area-inset-bottom))}
   .gallery-bar h2{font-size:17px}
 }
@@ -388,4 +388,54 @@ dialog .circ{background:#080b10ce;width:42px;height:42px}
   .gallery-bar{display:grid;grid-template-columns:1fr 42px 42px;gap:0 9px}
   .gallery-bar>div{display:contents}
   .gallery-bar p{grid-area:2/1/3/-1;min-height:3.2em;text-wrap:pretty}
+}
+
+/* Promotional art is independent of the in-game screenshot reel. */
+.art-count{font-weight:700;font-size:12px;line-height:1.5;color:var(--a);background:#0b0e17ac;border:1px solid #ffffff40;border-radius:5px;min-width:21px;text-align:center}
+#promo-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#promo-list button{aspect-ratio:16/9}
+#promo-list button:first-child img,#filmstrip button:first-child img{object-position:var(--focus,65%) center}
+#app-news{color:var(--a);font-size:14px;line-height:1.65;letter-spacing:-.02em;margin-top:11px}
+#art-glow{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(42px);opacity:.21;pointer-events:none;z-index:-1}
+#art-project{appearance:auto;letter-spacing:0;position:absolute;z-index:1;top:max(16px,env(safe-area-inset-top));left:var(--gutter);max-width:65vw;font-size:15px;font-weight:700;padding:8px 12px;min-height:44px;border:1px solid #ffffff35;background:#0a0d15dd;border-radius:8px}
+#art-project option{background:#11151d}
+#gallery .gallery-bar{background:#070a11a8}
+#art-position{display:inline-block;color:var(--a);margin-right:16px;font:600 14px/1.45 ui-monospace,monospace;letter-spacing:.01em;white-space:nowrap;vertical-align:middle}
+#gallery{background:radial-gradient(ellipse at center,#172135 0%,#080c14 78%)}
+#gallery:has(#art-project:not([hidden])) #full-art{padding-top:max(70px,calc(env(safe-area-inset-top) + 52px))}
+#filmstrip{display:flex;position:relative;flex:none;gap:10px;justify-content:safe center;overflow-x:auto;scrollbar-width:thin;padding:14px 10px 18px}
+#filmstrip button{flex:none;width:min(124px,28vw);height:clamp(46px,8vh,70px);overflow:hidden;border-radius:7px;border:2px solid transparent;opacity:.62;transition:opacity .16s}
+#filmstrip button:hover,#filmstrip button:focus-visible{opacity:.9}
+#filmstrip button[aria-pressed=true]{opacity:1;border-color:var(--a)}
+#filmstrip img{width:100%;height:100%;object-fit:cover}
+.gallery-bar h2{line-height:1.25;text-wrap:balance}
+@media(max-width:700px){
+  #art-position{display:block;font-size:12px;margin-bottom:4px}
+  #art-project{font-size:14px}
+  #filmstrip button{height:clamp(46px,15vw,68px)}
+  #filmstrip{padding:10px 10px 16px;gap:7px}
+  #art-glow{opacity:.32;filter:blur(36px)}
+  #app-news{font-size:13px}
+}
+@media(max-width:422px){
+  .see{gap:5px}
+  .actions{gap:10px}
+  .actions .see .ico{display:none}
+  .actions .see{width:auto;min-width:42px}
+  html[lang] .actions .see span{display:inline}
+  .actions .primary{gap:8px;padding-inline:12px}
+}
+@media(max-width:359px){
+  .actions .see .art-count{display:none}
+  .actions .primary{padding-inline:9px}
+  .actions{gap:8px}
+}
+@media(max-height:520px){
+  #gallery #filmstrip,#gallery #art-project{display:none}
+  #gallery:has(#art-project:not([hidden])) #full-art{padding:0}
+  .gallery-bar{min-height:0;padding-block:6px;display:flex}
+  .gallery-bar h2{font-size:16px}
+  .gallery-bar>div{display:block}
+  .gallery-bar p{font-size:12px;line-height:1.35;min-height:0}
+  #art-position{display:inline-block;margin-bottom:0}
 }
