@@ -4,6 +4,8 @@
   const all = selector => [...document.querySelectorAll(selector)];
   const words = {
     ko: {
+      playSlides:'슬라이드 자동 재생 시작',pauseSlides:'슬라이드 일시정지',
+      search:'게임 및 앱 검색',hint:'작품명 또는 장르 검색',clear:'검색어 지우기',notFound:'검색 조건에 맞는 작품이 없습니다.',
       home:'홈', projects:'게임 & 앱', studio:'스튜디오', menu:'메뉴', language:'언어 선택',
       more:'자세히 보기',art:'홍보 이미지',concept:'콘셉트 아트',prevArt:'이전 홍보 이미지',nextArt:'다음 홍보 이미지',prev:'이전 작품',next:'다음 작품',choose:'작품 선택',featured:'추천 작품',
       screens:'개발 중인 게임 화면',prevShot:'이전 화면',nextShot:'다음 화면',
@@ -18,6 +20,8 @@
       releaseInfo:'공식 공개 링크에서 이용할 수 있어요.', web:'웹사이트', play:'Google Play'
     },
     en: {
+      playSlides:'Start slideshow',pauseSlides:'Pause slideshow',
+      search:'Search games and apps',hint:'Search by title or genre',clear:'Clear search',notFound:'No projects match your search.',
       home:'Home', projects:'Games & Apps', studio:'Studio', menu:'Menu', language:'Select language',
       more:'View details',art:'Artwork',concept:'Concept art',prevArt:'Previous artwork',nextArt:'Next artwork',prev:'Previous project',next:'Next project',choose:'Choose project',featured:'Featured projects',
       screens:'In-game screenshots',prevShot:'Previous screenshot',nextShot:'Next screenshot',
@@ -46,7 +50,55 @@
   const num = n => String(n).padStart(2,'0');
   let active = 0, detailIndex = 0, artworkIndex = 0;
   const wrapIndex = i => (i + apps.length) % apps.length;
-  const currentName = index => apps[wrapIndex(index)].name[lang];
+  const playButton = $('#feature-play');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const slideDelay = 3000;
+  let playing = !motion.matches, timer, inView = true, touching = false;
+  function scheduleSlide() {
+    clearTimeout(timer);
+    if (!playing || !apps || apps.length < 2 || document.hidden || !inView || touching ||
+        dialog.open || gallery.open || !$('#mobile-nav').hidden) return;
+    timer = setTimeout(() => feature(active + 1), slideDelay);
+  }
+  function setPlaying(enabled) {
+    playing = enabled;
+    playButton.dataset.playing = String(enabled);
+    playButton.title = t(enabled ? 'pauseSlides' : 'playSlides');
+    playButton.setAttribute('aria-label',playButton.title);
+    $('.story').setAttribute('aria-live',enabled ? 'off' : 'polite');
+    scheduleSlide();
+  }
+  playButton.onclick = () => setPlaying(!playing);
+  motion.addEventListener('change',e=>{ if(e.matches) setPlaying(false); });
+  document.addEventListener('visibilitychange',scheduleSlide);
+  for (const panel of [gallery,dialog]) panel.addEventListener('close',scheduleSlide);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry])=>{
+      inView = entry.isIntersecting;
+      scheduleSlide();
+    }).observe(hero);
+  }
+  // A keyboard user can read a focused slide and opt back in with Play.
+  document.addEventListener('keydown',e=>{
+    if (playing && e.key==='Tab') requestAnimationFrame(()=>{
+      if (hero.contains(document.activeElement) && document.activeElement !== playButton) setPlaying(false);
+    });
+  });
+  hero.addEventListener('pointerdown',()=>{ touching = true; clearTimeout(timer); });
+  for (const event of ['pointerup','pointercancel']) {
+    window.addEventListener(event,()=>{
+      if (touching) { touching = false; scheduleSlide(); }
+    });
+  }
+  const search = $('#catalog-search');
+  const clearSearch = $('#search-clear');
+  const normalize = value => value.normalize('NFC').toLowerCase().replace(/[\s-]+/g,'');
+  function matches(item,term) {
+    return [item.id,...Object.values(item.name),...Object.values(item.genre),...(item.aliases||[])]
+      .some(value=>normalize(value).includes(term));
+  }
+  let detailGroup;
+  const adjacent = step => detailGroup[(detailIndex + step + detailGroup.length) % detailGroup.length];
   function makePicks() {
     const picks = $('#picks');
     picks.replaceChildren(...apps.map((item, i) => {
@@ -85,12 +137,13 @@
       image.src = art(item.image);
       container.dataset.active = item.id;
       const last = container.lastElementChild;
-      if (last) container.replaceChildren(last);
-      container.append(image);
-      if (last) image.addEventListener('animationend',()=>last.remove(),{once:true});
       $('.story').getAnimations().forEach(a=>a.cancel());
-      if (last && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (last && !motion.matches) {
+        container.replaceChildren(last,image);
+        image.addEventListener('animationend',()=>last.remove(),{once:true});
         $('.story').animate([{opacity:.18,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:430,easing:'ease-out'});
+      } else {
+        container.replaceChildren(image);
       }
     }
     text('#feature-name',name);
@@ -104,6 +157,7 @@
     all('#picks button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===active)));
     const strip=$('#picks'), pick=strip.children[active];
     if (pick && strip.scrollWidth>strip.clientWidth) strip.scrollLeft=pick.offsetLeft-(strip.clientWidth-pick.clientWidth)/2;
+    scheduleSlide();
   }
   function posters(item) {
     const cover = {image:item.image, caption:item.promo?.coverTitle || item.name};
@@ -173,6 +227,7 @@
     else thumbnails(strip,frames,i=>stepGallery(i-artworkIndex),false);
     artworkIndex=index;
     if (!gallery.open) gallery.showModal();
+    scheduleSlide();
     stepGallery(0);
   }
   $('#art-project').onchange=e=>{
@@ -187,7 +242,7 @@
     artCount($('#cover-open'),item);
   }
   function stepDialog(n){
-    openProject(apps[wrapIndex(detailIndex+n)]);
+    if (detailGroup.length > 1) openProject(adjacent(n),detailGroup);
   }
   function control(prefix,step){
     $('#'+prefix+'-prev').addEventListener('click',()=>step(-1));
@@ -198,7 +253,7 @@
   control('gallery',stepGallery);
   $('#feature-detail').onclick=()=>{if(apps)openProject(apps[active])};
   $('#feature-art').onclick=()=>{if(apps)showArt(apps[active])};
-  $('#cover-open').onclick=()=>showArt(apps[detailIndex]);
+  $('#cover-open').onclick=()=>showArt(detailGroup[detailIndex]);
   function swipe(el, step){
     let at;
     el.addEventListener('touchstart',e=>{
@@ -237,13 +292,14 @@
     el.dataset.state = status;
     el.textContent = t(status);
   }
-  function openProject(item) {
+  function openProject(item, group = apps) {
     const cover = $('#cover');
     cover.src = art(item.image);
-    detailIndex = apps.indexOf(item);
-    text('#project-prev span',currentName(detailIndex-1));
-    text('#project-next span',currentName(detailIndex+1));
-    $('.switch').hidden = apps.length<2;
+    detailGroup = group;
+    detailIndex = group.indexOf(item);
+    text('#project-prev span',adjacent(-1).name[lang]);
+    text('#project-next span',adjacent(1).name[lang]);
+    $('.switch').hidden = group.length<2;
     dialog.dataset.key = item.id;
     text('#app-name', item.name[lang]);
     text('#app-genre', item.genre[lang]);
@@ -271,6 +327,7 @@
       links.append(anchor);
     }
     if(!dialog.open) dialog.showModal();
+    scheduleSlide();
     dialog.scrollTop = 0;
   }
   dialog.addEventListener('click', event => {
@@ -286,11 +343,14 @@
     text('#total',number(apps.length));
     text('#ready',number(apps.length - released));
     text('#released',number(released));
-    const visible = apps.filter(item => filter === 'all' || item.status === filter);
+    const term = normalize(search.value);
+    clearSearch.hidden = !search.value;
+    const visible = apps.filter(item => (filter === 'all' || item.status === filter) &&
+      (!term || matches(item,term)));
     text('#count',String(visible.length));
     text('#announce',t(filter) + ' · ' + t('projects') + ' ' + visible.length);
     $('#empty').hidden = visible.length > 0;
-    text('#empty p',t(filter === 'released' ? 'empty' : 'noMatch'));
+    text('#empty p',t(term ? 'notFound' : filter === 'released' ? 'empty' : 'noMatch'));
     $('#cards').replaceChildren(...visible.map(item => {
       const card = $('#card').content.firstElementChild.cloneNode(true);
       card.dataset.id = item.id;
@@ -298,7 +358,7 @@
       card.querySelector('img').src = art($('#cards').className === 'grid' ? item.image : item.icon);
       badge(card.querySelector('.badge'),item.status);
       for (const field of ['name','summary','genre']) card.querySelector('.' + field).textContent = item[field][lang];
-      card.addEventListener('click', () => openProject(item));
+      card.addEventListener('click', () => openProject(item,visible));
       return card;
     }));
   }
@@ -311,12 +371,21 @@
       render();
     });
   }
+  search.addEventListener('input',render);
+  clearSearch.addEventListener('click',()=>{
+    search.value = '';
+    render();
+    search.focus();
+  });
   $('#reset').addEventListener('click', () => {
+    search.value = '';
     const reset = $('[data-filter=all]');
     reset.click();
     reset.focus();
   });
   function setLabels() {
+    search.placeholder = t('hint');
+    setPlaying(playing);
     all('[data-label]').forEach(el => {
       el.setAttribute('aria-label',t(el.dataset.label));
       if (el.dataset.view) el.title = t(el.dataset.label);
@@ -334,9 +403,12 @@
   function toggleMenu(open) {
     menu.setAttribute('aria-expanded',String(open));
     $('#mobile-nav').hidden = !open;
+    scheduleSlide();
   }
   menu.addEventListener('click', () => toggleMenu($('#mobile-nav').hidden));
-  document.addEventListener('click', event => { if (!menu.contains(event.target)) toggleMenu(false); });
+  document.addEventListener('click', event => {
+    if (!$('#mobile-nav').hidden && !menu.contains(event.target)) toggleMenu(false);
+  });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !$('#mobile-nav').hidden) {
       toggleMenu(false);

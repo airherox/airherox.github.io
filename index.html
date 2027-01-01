@@ -61,7 +61,7 @@
   <section class="hero" data-label="featured" aria-label="추천 작품" aria-roledescription="carousel">
     <div class="landscape" aria-hidden="true"></div>
     <div class="wrap stage">
-      <div class="story" aria-live="polite" aria-atomic="true">
+      <div class="story" aria-live="off" aria-atomic="true">
         <p class="kicker"><i class="speed"></i><span id="feature-genre"></span><span class="mid"></span><span id="feature-status"></span></p>
         <h1>
           <span id="feature-name"></span>
@@ -145,6 +145,12 @@
       </div>
       <div class="rail">
         <div class="pager">
+          <button id="feature-play" type="button" class="circ" aria-label="슬라이드 일시정지" data-playing="true">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path class="pause" d="M8.5 5.5v13m7-13v13" stroke-width="3.4"/>
+              <path class="play" d="M6.5 4.5 19 12 6.5 19.5Z" stroke="none" fill="currentColor"/>
+            </svg>
+          </button>
           <button id="feature-prev" class="circ" data-label="prev"><svg class="ico" aria-hidden="true"><use href="#prev"/></svg></button>
           <button id="feature-next" class="circ" data-label="next"><svg class="ico" aria-hidden="true"><use href="#next"/></svg></button>
           <div class="position" aria-hidden="true"><strong id="now"></strong><div class="barline"><i></i></div><span id="max"></span></div>
@@ -157,6 +163,11 @@
   <section class="wrap catalog" id="projects" aria-labelledby="catalog-title">
     <div class="toolbar">
       <h2 id="catalog-title"><span data-i="projects">게임 &amp; 앱</span> <span id="count"></span></h2>
+      <div class="catalog-search" role="search" data-label="search">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="catalog-search" type="search" data-label="search" aria-label="게임 및 앱 검색" placeholder="작품명 또는 장르 검색" aria-controls="cards" maxlength="80" autocomplete="off" spellcheck="false">
+        <button id="search-clear" type="button" data-label="clear" aria-label="검색어 지우기" hidden><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button>
+      </div>
       <div class="filters" role="group" data-label="filter" aria-label="진행 상태">
         <button data-filter="all" aria-pressed="true" data-i="all">전체</button>
         <button data-filter="development" aria-pressed="false" data-i="development">개발 중</button>

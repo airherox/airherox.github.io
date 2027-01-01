@@ -53,7 +53,7 @@ option{background:#16191f}#menu,#mobile-nav{display:none}
 h1{font-size:clamp(48px,5.7vw,100px);letter-spacing:-.057em;line-height:1;font-weight:950;margin:22px 0 23px;max-width:100%;position:relative;text-shadow:0 4px 30px #02081359}
 .jupiter{display:none}.flagship .jupiter{display:block;width:min(34.6vw,640px);margin-left:-.65vw;filter:drop-shadow(0 5px 15px #0005)}
 #feature-name{display:block}
-#feature-logo{aspect-ratio:auto 3/1;object-fit:contain}
+#feature-logo{aspect-ratio:502/183;object-fit:contain}
 .hero[data-key="zombie-radar"] #feature-name{text-transform:uppercase;font-family:Impact,"Arial Black","DejaVu Sans",sans-serif;letter-spacing:-.045em;line-height:.88;font-size:1.14em;color:#f7fcf9;max-width:6em}
 .hero[data-key="snake-dragon"] #feature-name{font:bold .97em/1.05 Georgia,serif;letter-spacing:-.05em;color:#fffadd}
 .hero[data-key^="number"] #feature-name{font:900 .81em/1 "Arial Rounded MT Bold","Segoe UI",Arial,sans-serif;letter-spacing:-.06em}
@@ -71,7 +71,7 @@ h1{font-size:clamp(48px,5.7vw,100px);letter-spacing:-.057em;line-height:1;font-w
 .rail{position:absolute;inset:auto 0 38px;justify-content:space-between;gap:28px}
 .circ{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#0a10194d;border:1px solid #ffffff63;color:white;transition:background .16s,color .16s,border-color .16s}
 .circ:hover{background:#fff;color:#090c12;border-color:white}
-.pager{gap:10px}.position{gap:15px;margin-left:14px;font:600 14px/1 Arial,sans-serif;letter-spacing:.05em;font-variant-numeric:tabular-nums;color:#adb4c3}
+.pager{gap:10px}.position{white-space:nowrap;gap:15px;margin-left:14px;font:600 14px/1 Arial,sans-serif;letter-spacing:.05em;font-variant-numeric:tabular-nums;color:#adb4c3}
 .position strong{font-size:17px;color:white}
 .barline{height:2px;width:clamp(56px,7vw,120px);background:#ffffff4d}
 .barline i{display:block;width:0;height:100%;background:var(--a);transition:width .3s}
@@ -438,4 +438,59 @@ dialog .circ{background:#080b10ce;width:42px;height:42px}
   .gallery-bar>div{display:block}
   .gallery-bar p{font-size:12px;line-height:1.35;min-height:0}
   #art-position{display:inline-block;margin-bottom:0}
+}
+
+/* Slideshow and catalog controls */
+#feature-play[data-playing="true"] .play,#feature-play[data-playing="false"] .pause{display:none}
+#feature-play .ico{width:19px;height:19px}
+.catalog-search{display:flex;align-items:center;gap:9px;padding:0 3px 0 13px;border:1px solid #ffffff30;border-radius:8px;background:#ffffff06;color:var(--fade);width:clamp(213px,19.5vw,316px);min-width:0}
+.catalog-search:focus-within{border-color:var(--brand);box-shadow:0 0 0 2px #ff62371a}
+.catalog-search .ico{width:18px;height:18px}
+#catalog-search{min-width:0;flex:1;padding:0;height:42px;outline:0;color:var(--paper);font:inherit;font-size:16px;letter-spacing:-.02em;appearance:none;border:0;background:none}
+#catalog-search::placeholder{color:#a4adbd;opacity:1;font-size:14px}
+#catalog-search::-webkit-search-cancel-button{display:none}
+#search-clear{width:38px;height:40px;display:grid;place-items:center;border-radius:6px}
+#search-clear:hover{color:var(--paper)}
+@media(min-width:701px){
+  #feature-summary{min-height:3.4em}
+}
+@media(min-width:701px) and (max-width:1199px){
+  .toolbar{display:grid;grid-template-columns:1fr auto;row-gap:14px}
+  .catalog-search{grid-row:2;max-width:370px;width:100%}
+  .toolbar h2,.filters{white-space:nowrap}
+  .views{grid-row:1;grid-column:2;justify-self:end;border:0;padding:0}
+}
+@media(min-width:701px) and (max-width:940px){
+  .pager{gap:7px}
+  #picks{gap:7px}
+  #picks button{min-width:42px;min-height:36px}
+}
+@media(max-width:700px){
+  .toolbar{row-gap:11px}
+  .catalog-search{order:1;flex-basis:100%}
+}
+@media(max-width:474px){
+  .pager{gap:5px}
+  .pager .circ{width:38px;height:38px}
+  .actions{gap:11px}
+  .actions .primary{padding-inline:12px;gap:8px}
+  .actions .see{gap:5px}
+  .actions .see .ico{display:none}
+}
+@media(max-width:405px){
+  .actions button{font-size:13px}
+  .pager .circ{width:36px;height:36px}
+  .pager{bottom:calc(100% + 33px)}
+}
+@media(max-width:380px){
+  .actions .primary{padding-inline:10px;gap:6px}
+  .actions .primary .ico{width:16px}
+  .actions{gap:9px}
+  .pager{gap:4px}
+}
+@media(max-width:369px){
+  html[lang=en] .toolbar h2{font-size:21px;gap:6px}
+  html[lang=en] .views button{width:34px}
+  .actions .see .art-count{display:none}
+  .actions .primary .ico{display:none}
 }

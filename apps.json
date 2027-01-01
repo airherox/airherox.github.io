@@ -6,6 +6,11 @@
         "ko": "Jupiter Hero",
         "en": "Jupiter Hero"
       },
+      "aliases": [
+        "주피터 히어로",
+        "쥬피터 히어로",
+        "목성"
+      ],
       "status": "testing",
       "genre": {
         "ko": "우주 슈팅",
@@ -54,6 +59,10 @@
         "ko": "Zombie Radar",
         "en": "Zombie Radar"
       },
+      "aliases": [
+        "좀비 레이더",
+        "좀비 레이다"
+      ],
       "status": "testing",
       "genre": {
         "ko": "생존 액션",
@@ -102,6 +111,10 @@
         "ko": "NumberWorld",
         "en": "NumberWorld"
       },
+      "aliases": [
+        "넘버월드",
+        "숫자"
+      ],
       "status": "development",
       "genre": {
         "ko": "3D 샌드박스",
@@ -150,6 +163,10 @@
         "ko": "NumberUniverse",
         "en": "NumberUniverse"
       },
+      "aliases": [
+        "넘버 유니버스",
+        "숫자"
+      ],
       "status": "development",
       "genre": {
         "ko": "학습 어드벤처",
@@ -198,6 +215,11 @@
         "ko": "SnakeDragon",
         "en": "SnakeDragon"
       },
+      "aliases": [
+        "스네이크 드래곤",
+        "뱀",
+        "드래곤"
+      ],
       "status": "testing",
       "genre": {
         "ko": "성장 어드벤처",
@@ -246,6 +268,10 @@
         "ko": "AIR 탐사실",
         "en": "AIR 탐사실"
       },
+      "aliases": [
+        "에어 탐사실",
+        "AIR Lab"
+      ],
       "status": "development",
       "genre": {
         "ko": "AR 실험 앱",
@@ -294,6 +320,12 @@
         "ko": "원더게이트",
         "en": "WONDERGATE"
       },
+      "aliases": [
+        "레서판다",
+        "호두",
+        "Red Panda",
+        "Hodu"
+      ],
       "status": "development",
       "genre": {
         "ko": "3D 판타지 놀이터",
